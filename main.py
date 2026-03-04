@@ -14,7 +14,7 @@ def main():
     # Define the path to the folder where you want to read/write files
     folder_path = os.path.join(current_dir)
 
-    # Initialization
+    # Initialization < pour un benchmark complet, vous voudrez probablement itérer une liste
     ProblemIndex = 1  # Choose a problem instance range from f1 to f24
 
     # Preparation and loading of the GNBG parameters based on the chosen problem instance
@@ -55,33 +55,37 @@ def main():
                 OptimumValue, 
                 OptimumPosition)
 
-    # The following code is an example of how a GNBG's problem instance can be solved using an optimizer
-    # The Differential Evolution (DE) optimizer is used here as an example. You can replace it with any other optimizer of your choice.
+    # Le code suivant est un exemple de la façon dont une instance de problème du GNBG peut être résolue à l'aide d'un algorithme d'optimisation.
+    # L'optimiseur d'Évolution Différentielle (DE) est utilisé ici à titre d'exemple. Vous pouvez le remplacer par l'algorithme de votre choix.
 
-    # Set a random seed for the optimizer
-    np.random.seed()  # This uses a system-based source to seed the random number generator, you should probably save it for debugging/reproductibility purposes 
-
-    # Define the bounds for the optimizer based on the bounds of the problem instance    
+    # Initialisation de la seed pour le générateur de nombres aléatoires.
+    # Ceci utilise l'horloge système par défaut. 
+    # Il est fortement conseillé de fixer et de sauvegarder cette graine à des fins de débogage et de reproductibilité.
+    np.random.seed()  
+   
+    # Définition des bornes (limites de l'espace de recherche) pour l'optimiseur en fonction de l'instance du problème.   
     lb = -100 * np.ones(Dimension)
     ub = 100 * np.ones(Dimension)
     bounds = [(lb[i], ub[i]) for i in range(Dimension)]
 
-    # Run the optimizer where the fitness function is gnbg.fitness    
+    # Run the optimizer where the fitness function is the vectorized gnbg.fitness    
 
-    popsize = 15  # population size for DE
-    maxiter = MaxEvals // popsize # number of generations/iterations for DE
+    popsize = 15  # taille de la population pour DE
+    maxiter = MaxEvals // popsize # nombre de générations/itérations pour DE
 
-    results = differential_evolution(gnbg.fitness_vectorized, bounds=bounds, disp=True, polish=False, popsize=popsize, maxiter=maxiter, vectorized=True)
+    results = differential_evolution(gnbg.fitness, bounds=bounds, disp=True, polish=False, popsize=popsize, maxiter=maxiter, vectorized=True)
 
-    # If you use your own algorithm (not from a library), you can use result = gnbg.fitness(X) to calculate the fitness values of multiple solutions stored in a matrix X.
-    # The function returns the fitness values of the solutions in the same order as they are stored in the matrix X.
+    # Si vous utilisez votre propre algorithme (plutôt qu'une bibliothèque), vous pouvez utiliser result = gnbg.fitness(X) pour calculer les valeurs de fitness de multiples solutions stockées dans une matrice X.
+    # La fonction retourne les valeurs de fitness des solutions dans le même ordre qu'elles sont disposées dans la matrice X.
 
-    # After running the algorithm, the best fitness value is stored in gnbg.BestFoundResult.
-    # The best found position is stored in gnbg.BestFoundPosition.
-    # The function evaluation number where the algorithm reached the acceptance threshold is stored in gnbg.AcceptanceReachPoint. If the algorithm did not reach the acceptance threshold, it is set to infinity.
-    # For visualizing the convergence behavior, the history of the objective values is stored in gnbg.FEhistory, however it needs to be processed as follows:
+    # Après l'exécution de l'algorithme, la meilleure valeur de fitness trouvée est conservée dans gnbg.BestFoundResult.
+    # La position de ce meilleur résultat est stockée dans gnbg.BestFoundPosition.
+    # Le nombre d'évaluations de la fonction (FE) au moment où l'algorithme a atteint le seuil d'acceptation est consigné dans gnbg.AcceptanceReachPoint. 
+    # Si l'algorithme n'a jamais atteint ce seuil, cette valeur demeure à l'infini.
+    # Pour visualiser le comportement de convergence, l'historique des valeurs de la fonction objectif est stocké dans gnbg.FEhistory. 
+    # Cependant, il doit être traité de la façon suivante :
 
-    # its not very pythonic, but it might be easier to follow for students
+    # L'approche ci-dessous n'est pas la plus "pythonique", mais elle est probablement plus facile à suivre pour les étudiants :
     convergence = []
     best_error = float('inf')
     for value in gnbg.FEhistory:
@@ -90,7 +94,7 @@ def main():
             best_error = error
         convergence.append(best_error)
 
-    # Plotting the convergence
+    # Affichage de la courbe de convergence
     plt.plot(range(1, len(convergence) + 1), convergence)
     plt.xlabel('Function Evaluation Number (FE)')
     plt.ylabel('Error')
