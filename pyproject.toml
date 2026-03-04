@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gnbg-ii-python"
+version = "0.1.0"
+description = "GNBG-II: Vectorized Numerical Benchmark Suite for 2025 CEC & GECCO and 8INF852"
+readme = "README.md"
+requires-python = ">=3.12"
+authors = [
+    { name = "Danial Yazdani", email = "danial.yazdani@gmail.com" },
+    { name = "Yacine Benahmed", email = "yacine_benahmed@uqar.ca" }
+]
+license = { text = "GPL-3.0-or-later" }
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: GNU General Public License v3 or later (GPLv3+)",
+    "Intended Audience :: Education",
+    "Intended Audience :: Science/Research",
+    "Topic :: Scientific/Engineering :: Mathematics",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence"
+]
+dependencies = [
+    "matplotlib>=3.10.8",
+    "numpy>=2.4.2",
+    "scipy>=1.17.1",
+]
